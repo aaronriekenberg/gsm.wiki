@@ -3,7 +3,8 @@
 ## Analysis of Parallel Tests
 
 1. `gsm.GenericSyncMap.Load()` adds 0.2 nanoseconds overhead vs `sync.Map.Load()` for type conversion, this is very tiny.
-1. `sync.RWMutex.RLock()` and standard go map are 60x slower than `gsm.GenericSyncMap` and `sync.Map` (97 ns/op vs 1.6 ns/op).  Also `sync.RWMutex` does 1 allocation per operation.
+1. `sync.RWMutex.RLock()` and standard go map are 60x slower than `gsm.GenericSyncMap` and `sync.Map` (97 ns/op vs 1.6 ns/op). 
+1. `sync.RWMutex` and standard go map does 1 allocation per operation.
 1. `gsm.GenericSyncMap.Load()` and `sync.Map.Load()` both do 0 allocations.
 
 ## Benchmark command and results
