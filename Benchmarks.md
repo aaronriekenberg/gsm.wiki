@@ -1,6 +1,6 @@
 # Benchmarks
 
-## Analysis
+## Analysis of Parallel Tests
 
 1. `gsm.GenericSyncMap.Load()` adds 0.2 nanoseconds overhead vs `sync.Map.Load()` for type conversion, this is very tiny.
 2. `gsm.GenericSyncMap.Load()` and `sync.Map.Load()` both do 0 allocations.
